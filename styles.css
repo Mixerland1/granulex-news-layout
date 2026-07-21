@@ -1,0 +1,99 @@
+:root {
+  --ink: #171923;
+  --muted: #6b7280;
+  --line: #dfe2e7;
+  --soft: #f4f5f7;
+  --accent: #4757e8;
+  --accent-dark: #3442c4;
+  --container: 1280px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; color: var(--ink); background: #fff; font-family: Arial, Helvetica, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+.container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: 24px; }
+
+.site-header { border-bottom: 1px solid var(--line); background: rgba(255,255,255,.98); }
+.header-inner { min-height: 80px; display: flex; align-items: center; gap: 42px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; flex: 0 0 auto; text-decoration: none; font-size: 21px; font-weight: 700; letter-spacing: -.02em; }
+.brand-mark { display: block; width: 29px; height: 27px; object-fit: contain; }
+.main-nav { display: flex; align-items: center; gap: 28px; margin-left: auto; }
+.main-nav a { position: relative; padding: 30px 0 28px; color: #3e414b; text-decoration: none; font-size: 14px; }
+.main-nav a:hover, .main-nav a.active { color: var(--ink); }
+.main-nav a.active::after { content: ""; position: absolute; right: 0; bottom: -1px; left: 0; height: 3px; background: var(--accent); }
+.menu-button, .mobile-nav { display: none; }
+
+.breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; padding: 31px 0 48px; color: var(--muted); font-size: 13px; }
+.breadcrumb a { text-decoration: none; }
+.breadcrumb a:hover { color: var(--accent); }
+.breadcrumb span:last-child { max-width: 250px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.page-grid { display: grid; grid-template-columns: minmax(0, 840px) 340px; justify-content: center; gap: 48px; align-items: start; margin-top: 56px; padding-bottom: 100px; }
+.article-header time, .news-card time { display: block; color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.article-header time { display: inline-flex; width: fit-content; margin-bottom: 22px; padding: 7px 15px; border-radius: 999px; background: #f0f2ff; color: #7d8fbd; font-size: 15px; font-weight: 500; line-height: 1; }
+h1 { max-width: 100%; margin: 0 0 24px; font-size: clamp(40px, 3vw, 50px); font-weight: 700; line-height: 1.08; letter-spacing: -.02em; }
+.lead { max-width: 790px; margin: 0 0 30px; color: #3f4652; font-size: 21px; font-weight: 400; line-height: 1.55; letter-spacing: -.012em; }
+.hero { width: 100%; margin: 0 0 32px; background: var(--soft); overflow: hidden; }
+.hero img { display: block; width: 100%; height: auto; }
+.article-body { max-width: 780px; font-size: 19px; line-height: 1.68; }
+.article-body p { margin: 0 0 28px; }
+.article-body h2 { margin: 54px 0 20px; font-size: 30px; line-height: 1.18; letter-spacing: -.025em; }
+.article-body blockquote { margin: 40px 0; padding: 5px 0 5px 26px; border-left: 3px solid var(--accent); color: #343844; font-size: 20px; line-height: 1.58; }
+.back-link { display: inline-flex; align-items: center; gap: 10px; margin-top: 24px; color: var(--accent-dark); font-size: 16px; font-weight: 700; text-decoration: none; }
+.back-link:hover { text-decoration: underline; }
+
+.sidebar { padding-top: 31px; }
+.page-grid .sidebar > h2 { margin: 0 0 24px; font-size: 22px; font-weight: 700; line-height: 1.2; letter-spacing: -.01em; }
+.news-list { display: grid; gap: 19px; }
+.news-card { display: block; padding: 24px; border-radius: 22px; background: #f3f6fb; text-decoration: none; transition: transform 180ms ease, background-color 180ms ease; }
+.news-card time { display: inline-flex; width: fit-content; margin-bottom: 18px; padding: 7px 15px; border-radius: 999px; background: rgba(255, 255, 255, .8); color: #7d8fbd; font-size: 15px; font-weight: 500; line-height: 1; }
+.news-card h3 { margin: 0 0 12px; font-size: 17px; font-weight: 600; line-height: 1.35; letter-spacing: -.012em; }
+.news-card p { margin: 0; color: #667085; font-size: 15px; line-height: 1.5; }
+.news-card:hover h3 { color: var(--accent-dark); }
+.news-card:hover { transform: translateY(-2px); background: #edf1f8; }
+
+.site-footer { border-top: 1px solid var(--line); background: var(--soft); }
+.footer-inner { min-height: 100px; display: flex; align-items: center; justify-content: space-between; gap: 24px; color: var(--muted); font-size: 13px; }
+
+@media (max-width: 900px) {
+  .main-nav { display: none; }
+  .menu-button { display: grid; width: 42px; height: 42px; margin-left: auto; padding: 11px; border: 0; background: transparent; place-content: center; gap: 6px; cursor: pointer; }
+  .menu-button span { display: block; width: 22px; height: 2px; background: var(--ink); }
+  .mobile-nav { padding: 8px 24px 20px; border-top: 1px solid var(--line); }
+  .mobile-nav.is-open { display: grid; }
+  .mobile-nav a { padding: 11px 0; text-decoration: none; }
+  .page-grid { grid-template-columns: 1fr; gap: 72px; }
+  .sidebar { padding-top: 2px; }
+  .news-list { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+}
+
+@media (max-width: 640px) {
+  .container { padding-inline: 16px; }
+  .header-inner { min-height: 66px; }
+  .breadcrumb { padding: 22px 0 30px; }
+  .breadcrumb span:last-child { display: none; }
+  h1 { margin: 13px 0 20px; font-size: 36px; line-height: 1.08; }
+  .lead { margin-bottom: 30px; font-size: 18px; line-height: 1.5; }
+  .hero { width: calc(100% + 32px); margin-left: -16px; margin-bottom: 32px; }
+  .article-body { font-size: 17px; line-height: 1.65; }
+  .article-body p { margin-bottom: 23px; }
+  .article-body h2 { margin-top: 42px; font-size: 25px; }
+  .article-body blockquote { margin: 32px 0; padding-left: 19px; font-size: 17px; }
+  .page-grid { gap: 60px; padding-bottom: 70px; }
+  .news-list { grid-template-columns: 1fr; gap: 0; }
+  .footer-inner { min-height: 120px; flex-direction: column; align-items: flex-start; justify-content: center; }
+}
+
+@media (max-width: 600px) {
+  .container { padding-inline: 20px; }
+  .page-grid { margin-top: 36px; gap: 46px; }
+  .article, .sidebar { min-width: 0; }
+  .article-header time { margin-bottom: 18px; padding: 7px 14px; font-size: 14px; }
+  h1 { margin: 0 0 24px; font-size: 36px; line-height: 1.08; letter-spacing: -.02em; overflow-wrap: break-word; }
+  .lead { margin: 20px 0 24px; font-size: 17px; font-weight: 400; line-height: 1.5; }
+  .hero { width: 100%; margin-left: 0; }
+  .hero img { width: 100%; max-width: 100%; }
+  .news-list { gap: 16px; }
+  .news-card { width: 100%; }
+}
